@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PokeBuild/PokeBuild.csproj" />
+  <Project Path="PokemonRomTools/PokemonRomTools.csproj" />
+</Solution>
