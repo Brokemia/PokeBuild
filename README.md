@@ -11,3 +11,4 @@ Some thoughts on where I'd like to take this project, none of these are guarante
 - Allow for "manual" tasks, where the program waits for user input to continue and the user can mess with the files
 - Support for adding code patches, particularly the one to expand the area data limit
 - Integration with other tools as needed
+- Ability to split the toml into multiple files, could become unwieldy otherwise

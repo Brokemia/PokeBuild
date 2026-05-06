@@ -20,17 +20,24 @@ using Tommy;
 
 //rom.Serialize(RomPath + ".2");
 
-if (args.Length != 1) {
+// Try to use the build file from the same folder
+const string DefaultBuildFilePath = "pokebuild.toml";
+
+string BuildFilePath;
+if (args.Length == 1) {
+    BuildFilePath = args[0];
+} else if (args.Length == 0 && File.Exists(DefaultBuildFilePath)) {
+    BuildFilePath = DefaultBuildFilePath;
+} else {
     Console.Error.WriteLine("Expected exactly one argument but got " + args.Length);
     return;
 }
 
-var BuildFilePath = args[0];
 using var buildFileReader = File.OpenText(BuildFilePath);
 var buildFile = TOML.Parse(buildFileReader);
 
 // Paths in the build file are relative to the file itself
-Directory.SetCurrentDirectory(Path.GetDirectoryName(BuildFilePath));
+Directory.SetCurrentDirectory(Path.GetDirectoryName(Path.GetFullPath(BuildFilePath)));
 var romPath = buildFile["rom_path"];
 var rom = new SRL(romPath);
 

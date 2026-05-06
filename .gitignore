@@ -1,4 +1,7 @@
 .vs/
+# Already a submodule
+NitroSharp/
+PokeBuild/Properties/
 
 PokeBuild/bin
 PokeBuild/obj
