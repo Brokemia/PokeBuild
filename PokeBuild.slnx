@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="NitroSharp/NitroSharp.csproj" />
   <Project Path="PokeBuild/PokeBuild.csproj" />
+  <Project Path="PokemonRomTools.Tests/PokemonRomTools.Tests.csproj" Id="5f05c40f-4253-4eba-b903-30f797357bc4" />
   <Project Path="PokemonRomTools/PokemonRomTools.csproj" />
 </Solution>

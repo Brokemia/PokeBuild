@@ -4,3 +4,5 @@ PokeBuild/bin
 PokeBuild/obj
 PokemonRomTools/bin
 PokemonRomTools/obj
+PokemonRomTools.Tests/bin
+PokemonRomTools.Tests/obj

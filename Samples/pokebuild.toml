@@ -1,0 +1,54 @@
+rom_path = "../POKEMON_W2_IRDO01_00 - unaltered.nds"
+# Source of bld and per files
+pdsms_project_path = "PDSMS Project"
+# Source of nsbmd maps and nsbtx tilesets
+pdsms_build_path = "PDSMS Project/export"
+
+# This is buggy, wouldn't recommend using it for now
+#[export.rom]
+#path = "./POKEMON_W2_Sandbox.nds"
+
+# Puts any changed files into an existing CTRMap project
+# Note that if the base rom for PokeBuild and CTRMap are different that the results may be missing files
+[export.ctrmap]
+project_path = "./Post-build CTRMap Project/Post-build CTRMap Project.cmproj"
+
+[[prebuild]]
+operation = "extract_from_narc"
+narc_path = "a/0/1/4"
+file_index = 67
+# not saved anywhere physical, just used later in the tileset tweaks as an identifier
+save_as = "some_tileset_with_flowers.nsbtx"
+
+# [[prebuild]]
+# operation = "print_unused_areas"
+
+[tilesets."Sandbox"]
+nsbtx_name = "Sandbox"
+tweaks = [
+    # Fix palettes for the animated flower tile, since it'll use the vanilla tex with the edited palette otherwise, which is wrong
+    { operation = "replace_texture", from_nsbtx = "some_tileset_with_flowers.nsbtx", source_name = "hana01.1", dest_name = "hana01.1" },
+    # for_dest_texture and texture_format are used for the same purpose, to know how large the palette data is. texture_format is prioritized and matches the names from PDSMS
+    { operation = "replace_palette", from_nsbtx = "some_tileset_with_flowers.nsbtx", source_name = "hana01.1_pl", dest_name = "hana01.1_pl", for_dest_texture = "hana01.1", texture_format = "Palette 16" }
+]
+
+[zones."Sandbox"]
+copy_by_id = 96 # Driftveil City
+area = "Sandbox" # links to key in [areas]
+map = "Sandbox" # links to key in [maps]
+
+
+[areas."Sandbox"]
+replace = 292 # Area not referenced in any zone, found using the commented out "print_unused_areas" prebuild operation above
+copy_by_id = 34 # Driftveil City
+textures = "Sandbox" # links to key in [tilesets]
+
+[maps."Sandbox"]
+# Assumes the naming scheme like "Sandbox_00_00.nsbmd" to identify where each nsbmd file is located relative to each other
+nsbmd_name = "Sandbox"
+# Same naming scheme, also I hacked together AdAstra's PDSMS fork and https://github.com/PlatinumMaster/Pokemon-DS-Map-Studio-Old to get building editing, idk if you can generate bld files otherwise, so gl
+bld_name = "Sandbox"
+# Same naming scheme
+per_name = "Sandbox"
+# Can be omitted, left for demonstration
+per2_name = ""

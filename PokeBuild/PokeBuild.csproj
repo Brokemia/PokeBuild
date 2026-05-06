@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\NitroSharp\NitroSharp.csproj" />
     <ProjectReference Include="..\PokemonRomTools\PokemonRomTools.csproj" />
   </ItemGroup>
 

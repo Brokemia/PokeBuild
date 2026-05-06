@@ -1,14 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using static PokemonRomTools.Narc;
-using static PokemonRomTools.NarcReader;
+﻿using static PokemonRomTools.Narc;
 
 namespace PokemonRomTools;
 
 // Heavily copied from PDSMS NarcIO.java
 public class NarcReader {
-    private const uint HeaderSignature = 0x4352414E; // NARC
+    public const uint HeaderSignature = 0x4352414E; // NARC
     private const ushort ByteOrderLittleEndian = 0xFFFE;
     private const ushort VersionOne = 0x100;
 
@@ -32,11 +28,11 @@ public class NarcReader {
         LoadHeader(reader);
         LoadFileAllocationTable(reader);
         LoadFilenameTable(reader);
-        
+
     }
 
     private void LoadHeader(BinaryReader reader) {
-        
+
         if (reader.ReadUInt32() != HeaderSignature) {
             throw new InvalidDataException("Bad signature for NARC file");
         }

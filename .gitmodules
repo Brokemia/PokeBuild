@@ -1,0 +1,3 @@
+[submodule "NitroSharp"]
+	path = NitroSharp
+	url = https://github.com/PlatinumMaster/NitroSharp.git
